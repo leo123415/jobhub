@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>后端设置 - Backend Settings</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+        
+        .container {
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+            padding: 3rem;
+            max-width: 600px;
+            width: 100%;
+        }
+        
+        .header {
+            text-align: center;
+            margin-bottom: 2rem;
+        }
+        
+        .header h1 {
+            color: #1f2937;
+            font-size: 2rem;
+            margin-bottom: 0.5rem;
+        }
+        
+        .header p {
+            color: #6b7280;
+            font-size: 1rem;
+        }
+        
+        .status-card {
+            background: #f9fafb;
+            border-radius: 12px;
+            padding: 1.5rem;
+            margin-bottom: 2rem;
+        }
+        
+        .status-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1rem;
+        }
+        
+        .status-row:last-child {
+            margin-bottom: 0;
+        }
+        
+        .status-label {
+            color: #4b5563;
+            font-weight: 500;
+        }
+        
+        .status-value {
+            color: #1f2937;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+        
+        .status-badge {
+            padding: 0.25rem 0.75rem;
+            border-radius: 20px;
+            font-size: 0.875rem;
+            font-weight: 600;
+        }
+        
+        .badge-enabled {
+            background: #d1fae5;
+            color: #065f46;
+        }
+        
+        .badge-disabled {
+            background: #fee2e2;
+            color: #991b1b;
+        }
+        
+        .switch-container {
+            background: #f3f4f6;
+            border-radius: 12px;
+            padding: 1.5rem;
+            margin-bottom: 2rem;
+        }
+        
+        .switch-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .switch-label {
+            color: #1f2937;
+            font-weight: 600;
+            font-size: 1.125rem;
+        }
+        
+        .switch-description {
+            color: #6b7280;
+            font-size: 0.875rem;
+            margin-top: 0.5rem;
+        }
+        
+        .toggle-switch {
+            position: relative;
+            width: 60px;
+            height: 30px;
+            background: #d1d5db;
+            border-radius: 15px;
+            cursor: pointer;
+            transition: background 0.3s;
+        }
+        
+        .toggle-switch.active {
+            background: #10b981;
+        }
+        
+        .toggle-switch::after {
+            content: '';
+            position: absolute;
+            width: 24px;
+            height: 24px;
+            background: white;
+            border-radius: 50%;
+            top: 3px;
+            left: 3px;
+            transition: transform 0.3s;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+        }
+        
+        .toggle-switch.active::after {
+            transform: translateX(30px);
+        }
+        
+        .links {
+            margin-top: 2rem;
+            display: flex;
+            gap: 1rem;
+        }
+        
+        .btn {
+            flex: 1;
+            padding: 1rem;
+            border-radius: 8px;
+            font-weight: 600;
+            text-align: center;
+            text-decoration: none;
+            transition: all 0.3s;
+            border: none;
+            cursor: pointer;
+            font-size: 1rem;
+        }
+        
+        .btn-primary {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+        }
+        
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 20px rgba(102, 126, 234, 0.3);
+        }
+        
+        .btn-secondary {
+            background: #f3f4f6;
+            color: #4b5563;
+        }
+        
+        .btn-secondary:hover {
+            background: #e5e7eb;
+        }
+        
+        .info-box {
+            background: #eff6ff;
+            border-left: 4px solid #3b82f6;
+            padding: 1rem;
+            border-radius: 8px;
+            margin-top: 1.5rem;
+        }
+        
+        .info-box strong {
+            color: #1e40af;
+            display: block;
+            margin-bottom: 0.5rem;
+        }
+        
+        .info-box p {
+            color: #1e3a8a;
+            font-size: 0.875rem;
+            line-height: 1.6;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>🔧 后端设置</h1>
+            <p>Backend API Settings</p>
+        </div>
+        
+        <div class="status-card">
+            <div class="status-row">
+                <span class="status-label">当前状态</span>
+                <span class="status-value">
+                    <span class="status-badge" id="status-badge">检测中...</span>
+                </span>
+            </div>
+            <div class="status-row">
+                <span class="status-label">后端URL</span>
+                <span class="status-value" id="backend-url">http://localhost:3000</span>
+            </div>
+        </div>
+        
+        <div class="switch-container">
+            <div class="switch-row">
+                <div style="flex: 1;">
+                    <div class="switch-label">启用后端API</div>
+                    <div class="switch-description">
+                        启用后，申请数据将保存到后端服务器而不是本地浏览器
+                    </div>
+                </div>
+                <div class="toggle-switch" id="toggle-switch" onclick="toggleBackend()"></div>
+            </div>
+        </div>
+        
+        <div class="links">
+            <a href="admin.html" class="btn btn-primary">📊 管理后台</a>
+            <a href="index.html" class="btn btn-secondary">🏠 返回首页</a>
+        </div>
+        
+        <div class="info-box" id="info-box">
+            <strong>ℹ️ 使用说明</strong>
+            <p id="info-text">正在检测状态...</p>
+        </div>
+    </div>
+    
+    <script>
+        // 检查当前状态
+        function checkStatus() {
+            const useBackend = localStorage.getItem('useBackendAPI') === 'true';
+            const badge = document.getElementById('status-badge');
+            const toggle = document.getElementById('toggle-switch');
+            const infoText = document.getElementById('info-text');
+            
+            if (useBackend) {
+                badge.textContent = '已启用';
+                badge.className = 'status-badge badge-enabled';
+                toggle.classList.add('active');
+                infoText.textContent = '后端API已启用。所有申请数据将保存到后端服务器。请确保后端服务器正在运行（npm start）。';
+            } else {
+                badge.textContent = '已禁用';
+                badge.className = 'status-badge badge-disabled';
+                toggle.classList.remove('active');
+                infoText.textContent = '使用本地存储模式。所有数据保存在浏览器中，刷新或清除浏览器数据会丢失。';
+            }
+        }
+        
+        // 切换后端启用状态
+        function toggleBackend() {
+            const useBackend = localStorage.getItem('useBackendAPI') === 'true';
+            localStorage.setItem('useBackendAPI', (!useBackend).toString());
+            checkStatus();
+            
+            // 显示通知
+            const message = useBackend ? '已禁用后端API，将使用本地存储' : '已启用后端API，将使用后端服务器';
+            alert('✅ ' + message + '\n\n请确保后端服务器正在运行：\nnpm start');
+        }
+        
+        // 页面加载时检查状态
+        checkStatus();
+    </script>
+</body>
+</html>
+

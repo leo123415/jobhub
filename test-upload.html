@@ -1,0 +1,317 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Test File Upload & Download</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            max-width: 800px;
+            margin: 50px auto;
+            padding: 20px;
+            background: #f5f5f5;
+        }
+        .test-section {
+            background: white;
+            padding: 20px;
+            margin-bottom: 20px;
+            border-radius: 8px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+        }
+        h2 {
+            color: #333;
+            border-bottom: 2px solid #6366f1;
+            padding-bottom: 10px;
+        }
+        button {
+            background: #6366f1;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 6px;
+            cursor: pointer;
+            margin: 5px;
+        }
+        button:hover {
+            background: #4f46e5;
+        }
+        .success {
+            color: #10b981;
+            font-weight: bold;
+        }
+        .error {
+            color: #ef4444;
+            font-weight: bold;
+        }
+        .info {
+            background: #eff6ff;
+            padding: 10px;
+            border-left: 4px solid #3b82f6;
+            margin: 10px 0;
+        }
+        input[type="file"] {
+            margin: 10px 0;
+        }
+        #log {
+            background: #1f2937;
+            color: #10b981;
+            padding: 15px;
+            border-radius: 6px;
+            font-family: monospace;
+            font-size: 12px;
+            max-height: 300px;
+            overflow-y: auto;
+        }
+        .log-entry {
+            margin: 5px 0;
+        }
+    </style>
+</head>
+<body>
+    <h1>📁 File Upload & Download Test</h1>
+
+    <!-- Test 1: Upload File -->
+    <div class="test-section">
+        <h2>Test 1: Upload and Save File</h2>
+        <input type="file" id="testFile" accept=".pdf,.doc,.docx">
+        <br>
+        <button onclick="testUpload()">Upload & Save</button>
+        <div id="uploadResult"></div>
+    </div>
+
+    <!-- Test 2: Check localStorage -->
+    <div class="test-section">
+        <h2>Test 2: Check localStorage</h2>
+        <button onclick="checkStorage()">Check Storage</button>
+        <button onclick="clearStorage()">Clear All Data</button>
+        <div id="storageResult"></div>
+    </div>
+
+    <!-- Test 3: Download File -->
+    <div class="test-section">
+        <h2>Test 3: Download Saved Files</h2>
+        <button onclick="listFiles()">List All Files</button>
+        <div id="filesList"></div>
+    </div>
+
+    <!-- Console Log -->
+    <div class="test-section">
+        <h2>Debug Log</h2>
+        <button onclick="clearLog()">Clear Log</button>
+        <div id="log"></div>
+    </div>
+
+    <script>
+        function log(message, type = 'info') {
+            const logDiv = document.getElementById('log');
+            const time = new Date().toLocaleTimeString();
+            const color = type === 'error' ? '#ef4444' : type === 'success' ? '#10b981' : '#60a5fa';
+            logDiv.innerHTML += `<div class="log-entry" style="color: ${color}">[${time}] ${message}</div>`;
+            logDiv.scrollTop = logDiv.scrollHeight;
+            console.log(message);
+        }
+
+        function clearLog() {
+            document.getElementById('log').innerHTML = '';
+        }
+
+        // Test 1: Upload File
+        function testUpload() {
+            const fileInput = document.getElementById('testFile');
+            const resultDiv = document.getElementById('uploadResult');
+            
+            if (!fileInput.files[0]) {
+                resultDiv.innerHTML = '<p class="error">❌ Please select a file first!</p>';
+                log('No file selected', 'error');
+                return;
+            }
+
+            const file = fileInput.files[0];
+            log(`📄 File selected: ${file.name} (${(file.size / 1024).toFixed(2)} KB)`);
+
+            // Check file size
+            const maxSize = 5 * 1024 * 1024; // 5MB
+            if (file.size > maxSize) {
+                resultDiv.innerHTML = `<p class="error">❌ File too large: ${(file.size / 1024 / 1024).toFixed(2)} MB (Max: 5MB)</p>`;
+                log(`File too large: ${(file.size / 1024 / 1024).toFixed(2)} MB`, 'error');
+                return;
+            }
+
+            // Read and save file
+            const reader = new FileReader();
+            reader.onload = function(e) {
+                const fileData = e.target.result;
+                log(`✓ File read successfully (${(fileData.length / 1024).toFixed(2)} KB as base64)`, 'success');
+
+                // Create test application
+                const testApp = {
+                    id: Date.now(),
+                    name: 'Test User',
+                    email: 'test@example.com',
+                    phone: '123456789',
+                    age: 25,
+                    resume: file.name,
+                    resumeData: fileData,
+                    resumeType: file.type,
+                    fileSize: file.size,
+                    timestamp: new Date().toLocaleString()
+                };
+
+                try {
+                    // Get existing applications
+                    let applications = JSON.parse(localStorage.getItem('applications') || '[]');
+                    applications.unshift(testApp);
+                    
+                    // Save to localStorage
+                    localStorage.setItem('applications', JSON.stringify(applications));
+                    
+                    log('✓ Saved to localStorage', 'success');
+                    resultDiv.innerHTML = `
+                        <div class="info">
+                            <p class="success">✅ File uploaded and saved successfully!</p>
+                            <p><strong>File:</strong> ${file.name}</p>
+                            <p><strong>Size:</strong> ${(file.size / 1024).toFixed(2)} KB</p>
+                            <p><strong>Type:</strong> ${file.type}</p>
+                            <p><strong>Base64 Size:</strong> ${(fileData.length / 1024).toFixed(2)} KB</p>
+                        </div>
+                    `;
+                    
+                    // Auto list files
+                    setTimeout(listFiles, 500);
+                    
+                } catch (error) {
+                    log('❌ Error saving: ' + error.message, 'error');
+                    resultDiv.innerHTML = `<p class="error">❌ Error: ${error.message}</p>`;
+                }
+            };
+
+            reader.onerror = function() {
+                log('❌ Error reading file', 'error');
+                resultDiv.innerHTML = '<p class="error">❌ Error reading file</p>';
+            };
+
+            reader.readAsDataURL(file);
+        }
+
+        // Test 2: Check Storage
+        function checkStorage() {
+            const resultDiv = document.getElementById('storageResult');
+            
+            try {
+                const apps = localStorage.getItem('applications');
+                if (!apps) {
+                    resultDiv.innerHTML = '<p class="error">❌ No applications in storage</p>';
+                    log('No applications found', 'error');
+                    return;
+                }
+
+                const applications = JSON.parse(apps);
+                const totalSize = new Blob([apps]).size;
+                const withFiles = applications.filter(app => app.resumeData).length;
+                
+                log(`Found ${applications.length} applications, ${withFiles} with files`, 'success');
+                
+                resultDiv.innerHTML = `
+                    <div class="info">
+                        <p class="success">✅ Storage Check:</p>
+                        <p><strong>Total Applications:</strong> ${applications.length}</p>
+                        <p><strong>With Files:</strong> ${withFiles}</p>
+                        <p><strong>Without Files:</strong> ${applications.length - withFiles}</p>
+                        <p><strong>Storage Size:</strong> ${(totalSize / 1024).toFixed(2)} KB</p>
+                    </div>
+                `;
+            } catch (error) {
+                log('❌ Error checking storage: ' + error.message, 'error');
+                resultDiv.innerHTML = `<p class="error">❌ Error: ${error.message}</p>`;
+            }
+        }
+
+        function clearStorage() {
+            if (confirm('Clear ALL application data?')) {
+                localStorage.removeItem('applications');
+                log('✓ Storage cleared', 'success');
+                document.getElementById('storageResult').innerHTML = '<p class="success">✅ Storage cleared</p>';
+                document.getElementById('filesList').innerHTML = '';
+            }
+        }
+
+        // Test 3: List and Download Files
+        function listFiles() {
+            const filesDiv = document.getElementById('filesList');
+            
+            try {
+                const apps = localStorage.getItem('applications');
+                if (!apps) {
+                    filesDiv.innerHTML = '<p class="error">❌ No files in storage</p>';
+                    return;
+                }
+
+                const applications = JSON.parse(apps);
+                const filesWithData = applications.filter(app => app.resumeData);
+                
+                if (filesWithData.length === 0) {
+                    filesDiv.innerHTML = '<p class="error">❌ No downloadable files found</p>';
+                    log('No files with data', 'error');
+                    return;
+                }
+
+                log(`Found ${filesWithData.length} downloadable files`, 'success');
+                
+                let html = '<div class="info"><h3>Downloadable Files:</h3>';
+                filesWithData.forEach((app, index) => {
+                    html += `
+                        <div style="padding: 10px; border-bottom: 1px solid #ddd;">
+                            <strong>${index + 1}. ${app.resume}</strong>
+                            <br>Size: ${(app.fileSize / 1024).toFixed(2)} KB | 
+                            Type: ${app.resumeType} | 
+                            Date: ${app.timestamp}
+                            <br>
+                            <button onclick="downloadFile(${app.id})">📥 Download</button>
+                        </div>
+                    `;
+                });
+                html += '</div>';
+                filesDiv.innerHTML = html;
+                
+            } catch (error) {
+                log('❌ Error listing files: ' + error.message, 'error');
+                filesDiv.innerHTML = `<p class="error">❌ Error: ${error.message}</p>`;
+            }
+        }
+
+        function downloadFile(id) {
+            try {
+                const applications = JSON.parse(localStorage.getItem('applications') || '[]');
+                const app = applications.find(a => a.id === id);
+                
+                if (!app || !app.resumeData) {
+                    log('❌ File not found', 'error');
+                    alert('File not found or no data available');
+                    return;
+                }
+
+                log(`Downloading: ${app.resume}`, 'success');
+                
+                // Create download link
+                const link = document.createElement('a');
+                link.href = app.resumeData;
+                link.download = app.resume;
+                document.body.appendChild(link);
+                link.click();
+                document.body.removeChild(link);
+                
+                log(`✓ Download started: ${app.resume}`, 'success');
+                
+            } catch (error) {
+                log('❌ Download error: ' + error.message, 'error');
+                alert('Download error: ' + error.message);
+            }
+        }
+
+        // Initialize
+        log('Test page loaded. Ready to test!', 'success');
+        log('Max file size: 5MB', 'info');
+    </script>
+</body>
+</html>

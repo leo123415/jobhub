@@ -1,0 +1,70 @@
+在浏览器控制台（F12）运行以下代码来修复提交功能：
+
+// 这段代码临时覆盖提交函数
+const originalConfirmWhatsAppApplication = window.confirmWhatsAppApplication;
+
+window.confirmWhatsAppApplication = async function() {
+    const confirmBtn = document.querySelector('.whatsapp-confirm-btn');
+    const originalText = confirmBtn ? confirmBtn.textContent : 'Confirm via WhatsApp';
+    
+    if (confirmBtn) {
+        confirmBtn.textContent = 'Submitting...';
+        confirmBtn.disabled = true;
+    }
+    
+    showNotification('Submitting your application...');
+    
+    const nameInput = document.querySelector('#apply-name');
+    const emailInput = document.querySelector('#apply-email');
+    const phoneInput = document.querySelector('#apply-phone');
+    const ageInput = document.querySelector('#apply-age');
+    const cityInput = document.querySelector('#apply-city');
+    const jobTypeSelect = document.querySelector('#apply-jobtype');
+    
+    const formData = {
+        name: nameInput.value,
+        email: emailInput.value,
+        phone: '+94' + phoneInput.value,
+        age: ageInput.value,
+        city: cityInput.value,
+        country: userCountry || 'N/A',
+        ip: userIP || 'N/A',
+        jobType: jobTypeSelect.value,
+        resume: 'test',
+        resumeData: null,
+        status: 'new'
+    };
+    
+    try {
+        console.log('📤 Submitting to backend...');
+        const response = await fetch('http://localhost:3000/api/applications', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify(formData)
+        });
+        
+        const result = await response.json();
+        console.log('Result:', result);
+        
+        if (result.success) {
+            showNotification('Application submitted successfully!');
+            if (confirmBtn) {
+                confirmBtn.textContent = originalText;
+                confirmBtn.disabled = false;
+            }
+            
+            // 跳转到成功页面
+            flipToSuccessPage();
+        }
+    } catch (error) {
+        console.error('Error:', error);
+        alert('提交失败：' + error.message);
+        if (confirmBtn) {
+            confirmBtn.textContent = originalText;
+            confirmBtn.disabled = false;
+        }
+    }
+};
+
+console.log('✅ 修复代码已加载！现在可以提交了。');
+

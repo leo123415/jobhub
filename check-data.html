@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>Check Application Data</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            padding: 20px;
+            background: #f5f5f5;
+        }
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            background: white;
+            padding: 20px;
+            border-radius: 8px;
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+        th, td {
+            border: 1px solid #ddd;
+            padding: 12px;
+            text-align: left;
+        }
+        th {
+            background: #6366f1;
+            color: white;
+        }
+        .highlight {
+            background: #fef3c7;
+            font-weight: bold;
+        }
+        button {
+            background: #6366f1;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 6px;
+            cursor: pointer;
+            margin: 10px 5px;
+        }
+        button:hover {
+            background: #4f46e5;
+        }
+        pre {
+            background: #1f2937;
+            color: #10b981;
+            padding: 15px;
+            border-radius: 8px;
+            overflow-x: auto;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>📊 Application Data Checker</h1>
+        <button onclick="loadData()">🔄 Reload Data</button>
+        <button onclick="localStorage.clear(); alert('All data cleared!'); location.reload()">🗑️ Clear All</button>
+        
+        <h2>Applications in LocalStorage:</h2>
+        <div id="data-display"></div>
+        
+        <h2>Raw JSON:</h2>
+        <pre id="raw-json"></pre>
+    </div>
+
+    <script>
+        function loadData() {
+            const apps = localStorage.getItem('applications');
+            const dataDisplay = document.getElementById('data-display');
+            const rawJson = document.getElementById('raw-json');
+            
+            if (!apps) {
+                dataDisplay.innerHTML = '<p style="color: red;">No applications found in localStorage</p>';
+                rawJson.textContent = 'null';
+                return;
+            }
+            
+            const applications = JSON.parse(apps);
+            rawJson.textContent = JSON.stringify(applications, null, 2);
+            
+            let html = `<p><strong>Total Applications: ${applications.length}</strong></p>`;
+            html += '<table><thead><tr><th>Name</th><th>Email</th><th>Phone</th><th>IP</th><th>Country</th><th>City</th><th>Resume</th><th>Has File Data</th></tr></thead><tbody>';
+            
+            applications.forEach(app => {
+                html += `<tr>
+                    <td>${app.name || 'N/A'}</td>
+                    <td>${app.email || 'N/A'}</td>
+                    <td>${app.phone || 'N/A'}</td>
+                    <td class="${app.ip !== 'N/A' ? 'highlight' : ''}">${app.ip || 'N/A'}</td>
+                    <td class="${app.country !== 'N/A' ? 'highlight' : ''}">${app.country || 'N/A'}</td>
+                    <td>${app.city || 'N/A'}</td>
+                    <td>${app.resume || 'N/A'}</td>
+                    <td>${app.resumeData ? '✅ Yes' : '❌ No'}</td>
+                </tr>`;
+            });
+            
+            html += '</tbody></table>';
+            dataDisplay.innerHTML = html;
+        }
+        
+        loadData();
+    </script>
+</body>
+</html>

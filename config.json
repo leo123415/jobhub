@@ -1,0 +1,286 @@
+{
+  "heroSettings": {
+    "badge": "🎯 #1 Part-Time Job Platform",
+    "title": "Find Your Perfect Part-Time Job",
+    "subtitle": "Connect with top companies and discover flexible opportunities that fit your lifestyle",
+    "bgStart": "#6d975e",
+    "bgEnd": "#9c885e"
+  },
+  "jobTypes": {
+    "fulltime": {
+      "icon": "💼",
+      "title": "Market Survey",
+      "description": "We offer full-time roles that provide long-term stability, structured working hours, and clear career growth. You'll join reliable teams, take on consistent tasks, and receive strong support throughout your journey. This is ideal for candidates looking for commitment, benefits, and a steady income stream.",
+      "features": [
+        "Long-term stability",
+        "Career growth opportunities",
+        "Full benefits package",
+        "Steady income"
+      ]
+    },
+    "parttime": {
+      "icon": "⏰",
+      "title": "Rate and Review",
+      "description": "Our part-time roles offer flexible hours for those balancing studies, family, or other priorities. Whether you're a student, parent, or just seeking extra income, these jobs provide structure without the full-time load. Choose when and how you want to work — your time, your pace.",
+      "features": [
+        "Flexible scheduling",
+        "Work-life balance",
+        "Perfect for students",
+        "Extra income"
+      ]
+    },
+    "freelance": {
+      "icon": "🚀",
+      "title": "E-commerce",
+      "description": "Freelance roles give you full control over projects, schedule, and location. Ideal for independent professionals who prefer autonomy and flexible work styles. You choose what to work on, when to work, and where — with freedom comes responsibility and reward.",
+      "features": [
+        "Complete autonomy",
+        "Choose your projects",
+        "Work from anywhere",
+        "Unlimited potential"
+      ]
+    }
+  },
+  "stats": null,
+  "siteSettings": {
+    "siteName": "WorkLanka",
+    "siteLogo": "💼",
+    "primaryColor": "#bb3030",
+    "secondaryColor": "#20cf2c",
+    "contactEmail": "info@worklanka.com",
+    "contactPhone": "+94 77 123 4567",
+    "whatsappNumber": "",
+    "phonePrefix": "+94",
+    "navbarAnimation": "none",
+    "containerWidth": "1200",
+    "contentPadding": "20",
+    "borderRadius": "12",
+    "adminSidebarColor": "#5d4686",
+    "adminAccentColor": "#101032",
+    "adminFont": "'Helvetica', sans-serif"
+  },
+  "categories": null,
+  "features": null,
+  "faqs": null,
+  "applyInfo": [
+    {
+      "id": 1,
+      "icon": "✅",
+      "title": "Quick Process",
+      "lines": [
+        "We will contact your WhatsApp within 24 hours, please keep the message"
+      ]
+    },
+    {
+      "id": 2,
+      "icon": "📋",
+      "title": "What to Include",
+      "lines": [
+        "Updated resume/CV",
+        "Cover letter (optional)",
+        "Portfolio links (if applicable)"
+      ]
+    },
+    {
+      "id": 3,
+      "icon": "💼",
+      "title": "Next Steps",
+      "lines": [
+        "1. Submit application",
+        "2. Initial screening",
+        "3. Interview (if selected)"
+      ]
+    },
+    {
+      "id": 4,
+      "icon": "📧",
+      "title": "Contact HR",
+      "lines": [
+        "info@worklanka.com",
+        "+94 77 123 4567"
+      ]
+    }
+  ],
+  "footerData": {
+    "description": "Your trusted partner for finding part-time opportunities. Connecting talented individuals with amazing companies since 2020.",
+    "copyright": "2025 WorkLanka - Part-Time Job Platform. All rights reserved.",
+    "sections": [
+      {
+        "id": 1,
+        "title": "For Job Seekers",
+        "links": [
+          "Browse Jobs",
+          "Upload Resume",
+          "Job Alerts",
+          "Career Advice"
+        ]
+      },
+      {
+        "id": 3,
+        "title": "Company",
+        "links": [
+          "About Us",
+          "Contact",
+          "Privacy Policy",
+          "Terms of Service"
+        ]
+      },
+      {
+        "id": 1761360539158,
+        "title": "WorkLanka (Pvt) Ltd",
+        "links": [
+          "Level 5, World Trade Center, Echelon Square,",
+          "Colombo 01, Sri Lanka"
+        ]
+      }
+    ]
+  },
+  "whatsappMessages": [
+    {
+      "id": 2,
+      "sender": "hr",
+      "text": "Hello！I FromWorkLanka HR 👋\nMy Name Chamodi，You age？",
+      "time": "14:23"
+    },
+    {
+      "id": 1,
+      "sender": "customer",
+      "text": "{age}",
+      "time": "14:23"
+    },
+    {
+      "id": 1761287262834,
+      "sender": "hr",
+      "time": "14:24",
+      "text": "Im from Colombo.\nWhere are you from (City)"
+    },
+    {
+      "id": 1761287194863,
+      "sender": "customer",
+      "time": "14:24",
+      "text": "{city}"
+    },
+    {
+      "id": 4,
+      "sender": "hr",
+      "text": "⏺️Mαrket Resèarch\n⏺️Evαluate & Anαlyze Rèviewer\n⏺️ώork frόm Hόme\n⏺️Flexible time (1-3h per day)\n⏺️Anyόne can dό. Nό need Experience\n\n⏺️Free trαining\n⏺️Dαily Sαlαry & cόmmissiόn",
+      "time": "14:25"
+    },
+    {
+      "id": 5,
+      "sender": "hr",
+      "text": "We will explain Whatsapp {phone} to you step by step info and try to get start...",
+      "time": "14:25"
+    },
+    {
+      "id": 6,
+      "sender": "customer",
+      "text": "OK",
+      "time": "14:25"
+    },
+    {
+      "id": 3,
+      "sender": "hr",
+      "text": "Alright, we will let the person text you later，have a nice day！！",
+      "time": "14:26"
+    }
+  ],
+  "successPageData": {
+    "title": "Application Submitted Successfully!",
+    "reminderIcon": "💬",
+    "reminderTitle": "Please Check Your WhatsApp",
+    "reminderDescription": "Our team will contact you via WhatsApp within 24 hours",
+    "stepsTitle": "What Happens Next:",
+    "steps": [
+      {
+        "id": 1,
+        "title": "Keep Your WhatsApp Active",
+        "description": "Make sure you can receive messages on WhatsApp"
+      },
+      {
+        "id": 2,
+        "title": "Wait for HR Contact",
+        "description": "Our team will reach out within 24 hours"
+      }
+    ],
+    "returnBtnText": "Return to Home"
+  },
+  "contactFormData": {
+    "title": "Apply For A Job ",
+    "subtitle": "Fill out the form below to submit your application",
+    "submitButtonText": "Submit Application",
+    "enableFileUpload": true,
+    "acceptedFileTypes": ".pdf,.doc,.docx",
+    "styling": {
+      "backgroundColor": "#ffffff",
+      "buttonColor": "#3b82f6",
+      "buttonHoverColor": "#2563eb"
+    },
+    "fields": [
+      {
+        "id": "name",
+        "label": "Full Name",
+        "type": "text",
+        "required": true,
+        "placeholder": "Enter your full name"
+      },
+      {
+        "id": "email",
+        "label": "Email Address",
+        "type": "email",
+        "required": true,
+        "placeholder": "Enter your email"
+      },
+      {
+        "id": "phone",
+        "label": " Phone number",
+        "type": "tel",
+        "required": false,
+        "placeholder": " ",
+        "fixedNumbers": [
+          "+94"
+        ]
+      },
+      {
+        "id": "age",
+        "label": "Age",
+        "type": "number",
+        "required": true,
+        "placeholder": "Enter your age",
+        "min": 16,
+        "max": 100
+      },
+      {
+        "id": "city",
+        "label": "City",
+        "type": "text",
+        "required": true,
+        "placeholder": "Enter your city"
+      },
+      {
+        "id": "jobtype",
+        "label": "Job Type",
+        "type": "select",
+        "required": true,
+        "options": [
+          "[Part Time]",
+          "[Full  Time]"
+        ],
+        "placeholder": "",
+        "accept": ""
+      },
+      {
+        "id": 1761367360044,
+        "type": "file",
+        "label": "Resume",
+        "placeholder": "",
+        "required": false,
+        "options": [],
+        "accept": "",
+        "order": 7
+      }
+    ],
+    "submitText": "Submit "
+  },
+  "exportDate": "2025-10-25T08:34:24.976Z"
+}
